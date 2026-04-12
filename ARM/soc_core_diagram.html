@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoC核心规模图</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .soc {
+            width: 100%;
+            border: 2px solid #333;
+            border-radius: 10px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            position: relative;
+        }
+        .core-cluster {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .core {
+            width: 120px;
+            height: 80px;
+            border: 2px solid #333;
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+        .x925 {
+            background-color: #e6f7ff;
+            border-color: #1890ff;
+            color: #1890ff;
+        }
+        .a78c {
+            background-color: #f6ffed;
+            border-color: #52c41a;
+            color: #52c41a;
+        }
+        .peripheral {
+            background-color: #fff1f0;
+            border-color: #ff4d4f;
+            color: #ff4d4f;
+        }
+        .bus {
+            height: 20px;
+            background-color: #d9d9d9;
+            border: 1px solid #333;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        .label {
+            text-align: center;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        .x925-label {
+            color: #1890ff;
+        }
+        .a78c-label {
+            color: #52c41a;
+        }
+        .description {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+        }
+        .description h3 {
+            margin-top: 0;
+        }
+        .description ul {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>10核x925 + 10核a78c SoC核心规模图</h1>
+        
+        <div class="soc">
+            <div class="label x925-label">x925 (Blackhawk) 核心集群</div>
+            <div class="core-cluster">
+                <div class="core x925">x925<br>(1)</div>
+                <div class="core x925">x925<br>(2)</div>
+                <div class="core x925">x925<br>(3)</div>
+                <div class="core x925">x925<br>(4)</div>
+                <div class="core x925">x925<br>(5)</div>
+                <div class="core x925">x925<br>(6)</div>
+                <div class="core x925">x925<br>(7)</div>
+                <div class="core x925">x925<br>(8)</div>
+                <div class="core x925">x925<br>(9)</div>
+                <div class="core x925">x925<br>(10)</div>
+            </div>
+            
+            <div class="bus">AMBA AXI4 总线</div>
+            
+            <div class="label a78c-label">a78c (Herculesp) 核心集群</div>
+            <div class="core-cluster">
+                <div class="core a78c">a78c<br>(1)</div>
+                <div class="core a78c">a78c<br>(2)</div>
+                <div class="core a78c">a78c<br>(3)</div>
+                <div class="core a78c">a78c<br>(4)</div>
+                <div class="core a78c">a78c<br>(5)</div>
+                <div class="core a78c">a78c<br>(6)</div>
+                <div class="core a78c">a78c<br>(7)</div>
+                <div class="core a78c">a78c<br>(8)</div>
+                <div class="core a78c">a78c<br>(9)</div>
+                <div class="core a78c">a78c<br>(10)</div>
+            </div>
+            
+            <div class="bus">外设总线</div>
+            
+            <div class="label">外设接口</div>
+            <div class="core-cluster">
+                <div class="core peripheral">UART</div>
+                <div class="core peripheral">GPIO</div>
+                <div class="core peripheral">PCIe</div>
+                <div class="core peripheral">USB</div>
+                <div class="core peripheral">Ethernet</div>
+                <div class="core peripheral">SD卡</div>
+                <div class="core peripheral">I2C</div>
+                <div class="core peripheral">SPI</div>
+                <div class="core peripheral">I2S</div>
+                <div class="core peripheral">CAN</div>
+            </div>
+        </div>
+        
+        <div class="description">
+            <h3>核心分布说明：</h3>
+            <ul>
+                <li>上方：10个x925 (Blackhawk) 核心，分为2行5列</li>
+                <li>中间：AMBA AXI4 总线</li>
+                <li>下方：10个a78c (Herculesp) 核心，分为2行5列</li>
+                <li>底部：外设总线和外设接口</li>
+            </ul>
+            
+            <h3>外设接口说明：</h3>
+            <ul>
+                <li>UART：通用异步收发器</li>
+                <li>GPIO：通用输入输出</li>
+                <li>PCIe：高速串行总线</li>
+                <li>USB：通用串行总线</li>
+                <li>Ethernet：以太网接口</li>
+                <li>SD卡：存储接口</li>
+                <li>I2C：两线串行总线</li>
+                <li>SPI：串行外设接口</li>
+                <li>I2S：音频串行接口</li>
+                <li>CAN：控制器局域网</li>
+            </ul>
+            
+            <h3>SoC架构特点：</h3>
+            <ul>
+                <li>采用异构核心设计，x925作为高性能核心，a78c作为能效核心</li>
+                <li>所有核心通过AMBA AXI4总线连接</li>
+                <li>核心布局紧凑，便于信号传输和散热设计</li>
+                <li>支持动态调度，根据工作负载分配任务到不同核心</li>
+                <li>丰富的外设接口，满足各种应用场景需求</li>
+                <li>外设通过专用总线连接，提高系统性能</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

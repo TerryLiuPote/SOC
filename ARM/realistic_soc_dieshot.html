@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>真实SoC Dieshot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .dieshot {
+            width: 100%;
+            height: 900px;
+            border: 2px solid #333;
+            border-radius: 10px;
+            background-color: #0f0f0f;
+            position: relative;
+            overflow: hidden;
+        }
+        .die-border {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 1px solid #444;
+            border-radius: 8px;
+            background-color: #1a1a1a;
+        }
+        .core {
+            position: absolute;
+            border: 1px solid #666;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: white;
+            box-shadow: 0 0 5px rgba(255,255,255,0.1);
+        }
+        .x925-core {
+            width: 150px;
+            height: 120px;
+            background-color: rgba(0, 128, 255, 0.2);
+        }
+        .a78c-core {
+            width: 150px;
+            height: 120px;
+            background-color: rgba(0, 255, 128, 0.2);
+        }
+        .core-label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .core-details {
+            font-size: 9px;
+            text-align: center;
+            opacity: 0.8;
+        }
+        .bus {
+            position: absolute;
+            background-color: rgba(255, 255, 0, 0.3);
+            border: 1px solid #666;
+        }
+        .main-bus {
+            top: 400px;
+            left: 20px;
+            right: 20px;
+            height: 15px;
+        }
+        .peripheral-bus {
+            top: 800px;
+            left: 20px;
+            right: 20px;
+            height: 15px;
+        }
+        .interconnect {
+            position: absolute;
+            background-color: rgba(255, 255, 0, 0.3);
+            border: 1px solid #666;
+        }
+        .bus-interconnect {
+            position: absolute;
+            background-color: rgba(255, 255, 0, 0.4);
+            border: 1px solid #666;
+        }
+        .crossbar {
+            position: absolute;
+            background-color: rgba(255, 255, 0, 0.5);
+            border: 1px solid #666;
+            border-radius: 3px;
+        }
+        .peripheral {
+            position: absolute;
+            border: 1px solid #666;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: white;
+            background-color: rgba(255, 0, 128, 0.3);
+            box-shadow: 0 0 3px rgba(255,0,128,0.3);
+        }
+        .memory-controller {
+            position: absolute;
+            border: 1px solid #666;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: white;
+            background-color: rgba(128, 0, 255, 0.3);
+            box-shadow: 0 0 3px rgba(128,0,255,0.3);
+        }
+        .l3-cache {
+            position: absolute;
+            border: 1px solid #666;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: white;
+            background-color: rgba(0, 255, 255, 0.3);
+            box-shadow: 0 0 3px rgba(0,255,255,0.3);
+        }
+        .power-management {
+            position: absolute;
+            border: 1px solid #666;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: white;
+            background-color: rgba(255, 165, 0, 0.3);
+            box-shadow: 0 0 3px rgba(255,165,0,0.3);
+        }
+        .security {
+            position: absolute;
+            border: 1px solid #666;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: white;
+            background-color: rgba(255, 0, 0, 0.3);
+            box-shadow: 0 0 3px rgba(255,0,0,0.3);
+        }
+        .label {
+            position: absolute;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            text-shadow: 0 0 3px rgba(0,0,0,0.8);
+        }
+        .legend {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid #666;
+            border-radius: 3px;
+            padding: 10px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+            font-size: 10px;
+            color: white;
+        }
+        .legend-color {
+            width: 15px;
+            height: 15px;
+            margin-right: 5px;
+            border: 1px solid #666;
+        }
+        .x925-color {
+            background-color: rgba(0, 128, 255, 0.3);
+        }
+        .a78c-color {
+            background-color: rgba(0, 255, 128, 0.3);
+        }
+        .bus-color {
+            background-color: rgba(255, 255, 0, 0.3);
+        }
+        .peripheral-color {
+            background-color: rgba(255, 0, 128, 0.3);
+        }
+        .memory-color {
+            background-color: rgba(128, 0, 255, 0.3);
+        }
+        .description {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+        }
+        .description h3 {
+            margin-top: 0;
+        }
+        .description ul {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>10核x925 + 10核a78c SoC 真实Dieshot</h1>
+        
+        <div class="dieshot">
+            <div class="die-border"></div>
+            
+            <!-- x925核心 -->
+            <div class="core x925-core" style="top: 40px; left: 40px;">
+                <div class="core-label">x925 (1)</div>
+                <div class="core-details">Blackhawk</div>
+                <div class="core-details">高性能核心</div>
+            </div>
+            <div class="core x925-core" style="top: 40px; left: 210px;">
+                <div class="core-label">x925 (2)</div>
+                <div class="core-details">Blackhawk</div>
+                <div class="core-details">高性能核心</div>
+            </div>
+            <div class="core x925-core" style="top: 40px; left: 380px;">
+                <div class="core-label">x925 (3)</div>
+                <div class="core-details">Blackhawk</div>
+                <div class="core-details">高性能核心</div>
+            </div>
+            <div class="core x925-core" style="top: 40px; left: 550px;">
+                <div class="core-label">x925 (4)</div>
+                <div class="core-details">Blackhawk</div>
+                <div class="core-details">高性能核心</div>
+            </div>
+            <div class="core x925-core" style="top: 40px; left: 720px;">
+                <div class="core-label">x925 (5)</div>
+                <div class="core-details">Blackhawk</div>
+                <div class="core-details">高性能核心</div>
+            </div>
+            <div class="core x925-core" style="top: 180px; left: 40px;">
+                <div class="core-label">x925 (6)</div>
+                <div class="core-details">Blackhawk</div>
+                <div class="core-details">高性能核心</div>
+            </div>
+            <div class="core x925-core" style="top: 180px; left: 210px;">
+                <div class="core-label">x925 (7)</div>
+                <div class="core-details">Blackhawk</div>
+                <div class="core-details">高性能核心</div>
+            </div>
+            <div class="core x925-core" style="top: 180px; left: 380px;">
+                <div class="core-label">x925 (8)</div>
+                <div class="core-details">Blackhawk</div>
+                <div class="core-details">高性能核心</div>
+            </div>
+            <div class="core x925-core" style="top: 180px; left: 550px;">
+                <div class="core-label">x925 (9)</div>
+                <div class="core-details">Blackhawk</div>
+                <div class="core-details">高性能核心</div>
+            </div>
+            <div class="core x925-core" style="top: 180px; left: 720px;">
+                <div class="core-label">x925 (10)</div>
+                <div class="core-details">Blackhawk</div>
+                <div class="core-details">高性能核心</div>
+            </div>
+            
+            <!-- 主总线 -->
+            <div class="bus main-bus"></div>
+            <div class="label" style="top: 402px; left: 50%; transform: translateX(-50%);">AMBA AXI4 总线</div>
+            
+            <!-- a78c核心 -->
+            <div class="core a78c-core" style="top: 430px; left: 40px;">
+                <div class="core-label">a78c (1)</div>
+                <div class="core-details">Herculesp</div>
+                <div class="core-details">能效核心</div>
+            </div>
+            <div class="core a78c-core" style="top: 430px; left: 210px;">
+                <div class="core-label">a78c (2)</div>
+                <div class="core-details">Herculesp</div>
+                <div class="core-details">能效核心</div>
+            </div>
+            <div class="core a78c-core" style="top: 430px; left: 380px;">
+                <div class="core-label">a78c (3)</div>
+                <div class="core-details">Herculesp</div>
+                <div class="core-details">能效核心</div>
+            </div>
+            <div class="core a78c-core" style="top: 430px; left: 550px;">
+                <div class="core-label">a78c (4)</div>
+                <div class="core-details">Herculesp</div>
+                <div class="core-details">能效核心</div>
+            </div>
+            <div class="core a78c-core" style="top: 430px; left: 720px;">
+                <div class="core-label">a78c (5)</div>
+                <div class="core-details">Herculesp</div>
+                <div class="core-details">能效核心</div>
+            </div>
+            <div class="core a78c-core" style="top: 570px; left: 40px;">
+                <div class="core-label">a78c (6)</div>
+                <div class="core-details">Herculesp</div>
+                <div class="core-details">能效核心</div>
+            </div>
+            <div class="core a78c-core" style="top: 570px; left: 210px;">
+                <div class="core-label">a78c (7)</div>
+                <div class="core-details">Herculesp</div>
+                <div class="core-details">能效核心</div>
+            </div>
+            <div class="core a78c-core" style="top: 570px; left: 380px;">
+                <div class="core-label">a78c (8)</div>
+                <div class="core-details">Herculesp</div>
+                <div class="core-details">能效核心</div>
+            </div>
+            <div class="core a78c-core" style="top: 570px; left: 550px;">
+                <div class="core-label">a78c (9)</div>
+                <div class="core-details">Herculesp</div>
+                <div class="core-details">能效核心</div>
+            </div>
+            <div class="core a78c-core" style="top: 570px; left: 720px;">
+                <div class="core-label">a78c (10)</div>
+                <div class="core-details">Herculesp</div>
+                <div class="core-details">能效核心</div>
+            </div>
+            
+            <!-- 内存控制器 -->
+            <div class="memory-controller" style="top: 40px; right: 40px; width: 180px; height: 180px;">
+                <div class="core-label">内存控制器</div>
+                <div class="core-details">DDR5 接口</div>
+                <div class="core-details">256GB 容量</div>
+            </div>
+            
+            <!-- L3缓存 -->
+            <div class="l3-cache" style="top: 240px; right: 40px; width: 180px; height: 180px;">
+                <div class="core-label">L3 缓存</div>
+                <div class="core-details">16MB 容量</div>
+                <div class="core-details">16-way 关联</div>
+            </div>
+            
+            <!-- 电源管理 -->
+            <div class="power-management" style="top: 440px; right: 40px; width: 180px; height: 100px;">
+                <div class="core-label">电源管理</div>
+                <div class="core-details">动态电压</div>
+            </div>
+            
+            <!-- 安全模块 -->
+            <div class="security" style="top: 560px; right: 40px; width: 180px; height: 100px;">
+                <div class="core-label">安全模块</div>
+                <div class="core-details">加密引擎</div>
+            </div>
+            
+            <!-- 外设总线 -->
+            <div class="bus peripheral-bus"></div>
+            <div class="label" style="top: 802px; left: 50%; transform: translateX(-50%);">外设总线</div>
+            
+            <!-- 外设 -->
+            <div class="peripheral" style="top: 830px; left: 40px; width: 100px; height: 50px;">
+                <div class="core-label">UART</div>
+            </div>
+            <div class="peripheral" style="top: 830px; left: 160px; width: 100px; height: 50px;">
+                <div class="core-label">GPIO</div>
+            </div>
+            <div class="peripheral" style="top: 830px; left: 280px; width: 100px; height: 50px;">
+                <div class="core-label">PCIe x16</div>
+            </div>
+            <div class="peripheral" style="top: 830px; left: 400px; width: 100px; height: 50px;">
+                <div class="core-label">PCIe x8</div>
+            </div>
+            <div class="peripheral" style="top: 830px; left: 520px; width: 100px; height: 50px;">
+                <div class="core-label">USB</div>
+            </div>
+            <div class="peripheral" style="top: 830px; left: 640px; width: 100px; height: 50px;">
+                <div class="core-label">HDMI</div>
+            </div>
+            <div class="peripheral" style="top: 830px; left: 760px; width: 100px; height: 50px;">
+                <div class="core-label">DP</div>
+            </div>
+            <div class="peripheral" style="top: 830px; left: 880px; width: 100px; height: 50px;">
+                <div class="core-label">雷电4/5</div>
+            </div>
+            <div class="peripheral" style="top: 830px; left: 1000px; width: 100px; height: 50px;">
+                <div class="core-label">Ethernet</div>
+            </div>
+            <div class="peripheral" style="top: 830px; left: 1120px; width: 100px; height: 50px;">
+                <div class="core-label">存储</div>
+            </div>
+            
+            <!-- 交叉开关 -->
+            <div class="crossbar" style="top: 320px; left: 200px; width: 600px; height: 60px;"></div>
+            <div class="label" style="top: 340px; left: 500px; transform: translateX(-50%); font-size: 10px;">AXI 交叉开关</div>
+            
+            <!-- 核心到交叉开关的连接 -->
+            <div class="bus-interconnect" style="top: 160px; left: 115px; width: 85px; height: 160px;"></div>
+            <div class="bus-interconnect" style="top: 160px; left: 285px; width: 85px; height: 160px;"></div>
+            <div class="bus-interconnect" style="top: 160px; left: 455px; width: 85px; height: 160px;"></div>
+            <div class="bus-interconnect" style="top: 160px; left: 625px; width: 85px; height: 160px;"></div>
+            <div class="bus-interconnect" style="top: 300px; left: 115px; width: 85px; height: 20px;"></div>
+            <div class="bus-interconnect" style="top: 300px; left: 285px; width: 85px; height: 20px;"></div>
+            <div class="bus-interconnect" style="top: 300px; left: 455px; width: 85px; height: 20px;"></div>
+            <div class="bus-interconnect" style="top: 300px; left: 625px; width: 85px; height: 20px;"></div>
+            
+            <!-- 交叉开关到a78c核心的连接 -->
+            <div class="bus-interconnect" style="top: 380px; left: 115px; width: 85px; height: 50px;"></div>
+            <div class="bus-interconnect" style="top: 380px; left: 285px; width: 85px; height: 50px;"></div>
+            <div class="bus-interconnect" style="top: 380px; left: 455px; width: 85px; height: 50px;"></div>
+            <div class="bus-interconnect" style="top: 380px; left: 625px; width: 85px; height: 50px;"></div>
+            <div class="bus-interconnect" style="top: 380px; left: 115px; width: 85px; height: 190px;"></div>
+            <div class="bus-interconnect" style="top: 380px; left: 285px; width: 85px; height: 190px;"></div>
+            <div class="bus-interconnect" style="top: 380px; left: 455px; width: 85px; height: 190px;"></div>
+            <div class="bus-interconnect" style="top: 380px; left: 625px; width: 85px; height: 190px;"></div>
+            
+            <!-- 内存控制器到L3缓存的连接 -->
+            <div class="bus-interconnect" style="top: 220px; right: 130px; width: 20px; height: 20px;"></div>
+            
+            <!-- L3缓存到交叉开关的连接 -->
+            <div class="bus-interconnect" style="top: 330px; right: 260px; width: 20px; height: 50px;"></div>
+            <div class="bus-interconnect" style="top: 330px; right: 260px; width: 500px; height: 20px;"></div>
+            
+            <!-- 交叉开关到外设总线的连接 -->
+            <div class="bus-interconnect" style="top: 400px; left: 500px; width: 20px; height: 400px; transform: translateX(-50%);"></div>
+            
+            <!-- 外设到总线的连接 -->
+            <div class="interconnect" style="top: 830px; left: 90px; width: 20px; height: 20px;"></div>
+            <div class="interconnect" style="top: 830px; left: 210px; width: 20px; height: 20px;"></div>
+            <div class="interconnect" style="top: 830px; left: 330px; width: 20px; height: 20px;"></div>
+            <div class="interconnect" style="top: 830px; left: 450px; width: 20px; height: 20px;"></div>
+            <div class="interconnect" style="top: 830px; left: 570px; width: 20px; height: 20px;"></div>
+            <div class="interconnect" style="top: 830px; left: 690px; width: 20px; height: 20px;"></div>
+            <div class="interconnect" style="top: 830px; left: 810px; width: 20px; height: 20px;"></div>
+            <div class="interconnect" style="top: 830px; left: 930px; width: 20px; height: 20px;"></div>
+            <div class="interconnect" style="top: 830px; left: 1050px; width: 20px; height: 20px;"></div>
+            <div class="interconnect" style="top: 830px; left: 1170px; width: 20px; height: 20px;"></div>
+            
+            <!-- 图例 -->
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color x925-color"></div>
+                    <span>x925 核心</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color a78c-color"></div>
+                    <span>a78c 核心</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color bus-color"></div>
+                    <span>总线</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color peripheral-color"></div>
+                    <span>外设接口</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color memory-color"></div>
+                    <span>内存控制器</span>
+                </div>
+                <div class="legend-item">
+                    <div style="width: 15px; height: 15px; margin-right: 5px; border: 1px solid #666; background-color: rgba(0, 255, 255, 0.3);"></div>
+                    <span>L3 缓存</span>
+                </div>
+                <div class="legend-item">
+                    <div style="width: 15px; height: 15px; margin-right: 5px; border: 1px solid #666; background-color: rgba(255, 165, 0, 0.3);"></div>
+                    <span>电源管理</span>
+                </div>
+                <div class="legend-item">
+                    <div style="width: 15px; height: 15px; margin-right: 5px; border: 1px solid #666; background-color: rgba(255, 0, 0, 0.3);"></div>
+                    <span>安全模块</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="description">
+            <h3>Dieshot 说明：</h3>
+            <ul>
+                <li><strong>左上角区域</strong>：10个x925 (Blackhawk) 核心，分为2行5列，高性能核心</li>
+                <li><strong>右上角区域</strong>：内存控制器（上）、L3缓存（中）、电源管理（下）和安全模块（最下）</li>
+                <li><strong>中间区域</strong>：AMBA AXI4 总线和AXI交叉开关，连接所有核心、缓存和内存控制器</li>
+                <li><strong>左下角区域</strong>：10个a78c (Herculesp) 核心，分为2行5列，能效核心</li>
+                <li><strong>底部区域</strong>：外设总线和外设接口，包括UART、GPIO、PCIe x16、PCIe x8、USB、HDMI、DP、雷电4/5、Ethernet和存储接口</li>
+                <li><strong>连接线</strong>：核心与总线之间的连接线路，以及L3缓存与内存控制器和交叉开关的连接</li>
+            </ul>
+            
+            <h3>设计特点：</h3>
+            <ul>
+                <li>采用异构核心设计，x925作为高性能核心，a78c作为能效核心</li>
+                <li>每个核心独立成区块，布局更接近真实芯片设计</li>
+                <li>内存控制器和L3缓存位于右上角，方便与核心和总线连接</li>
+                <li>PCIe接口升级到x16 + x8，支持拆分成x4的灵活配置</li>
+                <li>集成了HDMI、DisplayPort和雷电4/5接口，提供丰富的显示和高速连接选项</li>
+                <li>外设接口沿底部排列，便于外部连接</li>
+                <li>总线系统层次清晰，连接所有组件</li>
+                <li>整体布局紧凑，符合芯片设计的实际需求</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

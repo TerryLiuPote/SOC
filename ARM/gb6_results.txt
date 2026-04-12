@@ -1,0 +1,9 @@
+=== Geekbench 6 跑分结果 ===
+单核性能: 4072
+多核性能: 31588
+
+计算基准测试:
+Integer: 2933
+Floating Point: 3519
+Memory: 2475
+Cryptography: 4333
